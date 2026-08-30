@@ -27,3 +27,9 @@ Open Command Prompt (CMD) or PowerShell and run:
 ```cmd
 cd /d "C:\Users\Asus\Documents\CSE AI 4th Sem\Java Reappear\JavaMCQ"
 start index.html
+```
+
+Or Directly run 
+```cmd
+cd /d "C:\Users\Asus\Documents\CSE AI 4th Sem\Java Reappear\JavaMCQ"
+start index.html
