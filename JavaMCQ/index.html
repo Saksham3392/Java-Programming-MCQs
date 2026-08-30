@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Java Programming - 100 MCQs Interactive Test & Dry Run Platform</title>
+  <link rel="stylesheet" href="style.css?v=3.1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Top App Navigation & Quick Bar -->
+  <header class="app-header">
+    <div class="header-top">
+      <div class="brand-area">
+        <div class="java-logo-badge">
+          <span>☕</span> Java
+        </div>
+        <div class="brand-title">
+          100 MCQ Master
+          <span class="brand-subtitle">Interactive Dry-Run</span>
+        </div>
+      </div>
+
+      <!-- Center Tools: Jump Box, Streak, Session Timer -->
+      <div class="header-center-tools">
+        <!-- Direct Question Jump Box -->
+        <div class="jump-box-wrapper" title="Type a question number (1-100) and press Enter or Go">
+          <label for="jumpInput">Go to Q#</label>
+          <input type="number" id="jumpInput" class="jump-input" min="1" max="100" value="1" placeholder="1-100">
+          <button id="jumpBtn" class="jump-btn">Jump →</button>
+        </div>
+
+        <!-- Live Streak Badge -->
+        <div id="streakBadge" class="streak-badge" title="Consecutive Correct Answers Streak">
+          🔥 <span id="streakCount">0</span> Streak
+        </div>
+
+        <!-- Session Timer Badge with Pause / Resume Button and Animated Indicator -->
+        <div id="sessionTimerBadge" class="session-timer-badge" title="Session Study Time">
+          <span id="timerPulseDot" class="timer-pulse-dot"></span>
+          ⏱️ <span id="sessionTimerText">00:00</span>
+          <button id="timerPauseBtn" class="timer-pause-btn" title="Pause / Resume Timer">⏸️</button>
+        </div>
+      </div>
+
+      <!-- Header Action Buttons -->
+      <div class="header-actions">
+        <!-- Quick Revision Cheat Sheet Modal Button -->
+        <button id="cheatSheetBtn" class="btn btn-secondary" style="padding: 6px 12px; font-size: 0.8rem;" title="View all 100 Questions & Answers Summary">
+          📄 Cheat Sheet
+        </button>
+
+        <!-- Sound Toggle -->
+        <button id="soundToggleBtn" class="icon-btn active-sound" title="Toggle Sound Effects">🔊</button>
+
+        <!-- Font Size Controls -->
+        <button id="fontSizeDecBtn" class="icon-btn" title="Decrease Text Size" style="font-size: 0.75rem; font-weight: 800;">A-</button>
+        <button id="fontSizeIncBtn" class="icon-btn" title="Increase Text Size" style="font-size: 0.95rem; font-weight: 800;">A+</button>
+
+        <!-- Mode Toggle -->
+        <div class="mode-toggle-group">
+          <button id="modeStudyBtn" class="mode-btn active" title="Instant Explanation & Code Dry Run on selection">⚡ Study Mode</button>
+          <button id="modeExamBtn" class="mode-btn" title="Simulate Exam & Submit for results">⏱️ Exam Mode</button>
+        </div>
+
+        <!-- Theme Toggle (Dark / Eye-Care Warm Light) -->
+        <button id="themeToggleBtn" class="icon-btn" title="Toggle Light/Dark Theme">🌙</button>
+      </div>
+    </div>
+
+    <!-- Live Animated Progress Bar -->
+    <div class="progress-container">
+      <div class="progress-info">
+        <span id="progressPercentText" style="font-weight: 800; color: var(--accent-primary);">0% Completed (0/100)</span>
+        <div class="progress-stats-chips">
+          <span class="stat-chip correct">✓ Correct: <span id="statCorrect">0</span></span>
+          <span class="stat-chip wrong">✗ Wrong: <span id="statWrong">0</span></span>
+          <span class="stat-chip total">📊 Attempted: <span id="statTotalSolved">0/100</span></span>
+        </div>
+      </div>
+      <div class="progress-bar-wrapper">
+        <div id="progressBarFill" class="progress-bar-fill"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="app-container">
+    
+    <!-- Question Area -->
+    <section class="question-viewport">
+      
+      <!-- Section Quick Switch Bar -->
+      <div class="section-quick-bar">
+        <button class="section-pill active" data-section="all">
+          <span>📚</span> All 100 Questions
+        </button>
+        <button class="section-pill" data-section="1mark">
+          <span>🔹</span> Section A: 1-Mark (Q1 - Q50)
+        </button>
+        <button class="section-pill" data-section="2mark">
+          <span>🔶</span> Section B: 2-Mark (Q51 - Q100)
+        </button>
+      </div>
+
+      <div class="question-card">
+        
+        <!-- Question Header Meta -->
+        <div class="question-header-meta">
+          <div class="meta-left">
+            <span id="qNumberBadge" class="q-number-badge">Q 1 / 100</span>
+            <span id="sectionBadge" class="section-badge">Section A (1-Mark)</span>
+            <span id="topicBadge" class="topic-badge">Inheritance</span>
+          </div>
+          <div class="meta-right">
+            <button id="cardClearChoiceBtn" class="card-clear-btn" title="Clear selection for this question">
+              ✕ Clear Answer
+            </button>
+            <button id="bookmarkBtn" class="bookmark-btn" title="Bookmark this question for revision">☆ Bookmark</button>
+          </div>
+        </div>
+
+        <!-- Question Prompt -->
+        <h2 id="questionText" class="question-text">Loading question...</h2>
+
+        <!-- Code Snippet Container (Hidden when no code) -->
+        <div id="codeContainer" class="code-block-container" style="display: none;">
+          <div class="code-header">
+            <span class="code-lang">☕ Java Snippet</span>
+            <button id="copyCodeBtn" class="copy-code-btn" title="Copy code to clipboard">📋 Copy Code</button>
+          </div>
+          <div id="codeContent" class="code-content"></div>
+        </div>
+
+        <!-- Options List -->
+        <div id="optionsList" class="options-list">
+          <!-- Options injected via JavaScript -->
+        </div>
+
+        <!-- Inline Actions Below Options -->
+        <div class="options-bottom-action">
+          <button id="inlineClearBtn" class="btn btn-outline inline-clear-btn">
+            <span>🔄</span> Clear Choice for this Question
+          </button>
+        </div>
+
+        <!-- Main Question Navigation Controls (Placed ergonomically right below options) -->
+        <div class="nav-controls-bar">
+          <div class="nav-btn-group">
+            <button id="prevBtn" class="btn btn-secondary">← Previous</button>
+            <button id="clearChoiceBtn" class="btn btn-outline">Clear Choice</button>
+            <button id="nextBtn" class="btn btn-primary">Next →</button>
+          </div>
+          <div>
+            <button id="finishExamBtn" class="btn btn-primary" style="display: none; background: #818cf8; color: white;">Submit Test & View Results 🏆</button>
+          </div>
+        </div>
+
+        <!-- Explanation & Step-by-Step Dry Run Panel (Revealed upon answering) -->
+        <div id="explanationPanel" class="explanation-panel">
+          
+          <div id="verdictBanner" class="verdict-banner"></div>
+
+          <div class="explanation-section">
+            <div class="explanation-section-title">
+              <span>💡</span> Detailed Explanation & Justification
+            </div>
+            <p id="justificationText" class="justification-text"></p>
+          </div>
+
+          <!-- Why Other Options Are Incorrect Section -->
+          <div id="optionsBreakdownSection" class="explanation-section">
+            <div class="explanation-section-title" style="color: #f87171;">
+              <span>🔍</span> Why Other Options Are Incorrect:
+            </div>
+            <div id="optionsBreakdownList" class="options-breakdown-list">
+              <!-- Dynamically populated -->
+            </div>
+          </div>
+
+          <!-- Step-by-Step Code Dry Run Section -->
+          <div id="dryRunSection" class="dry-run-card">
+            <div class="dry-run-header">
+              <div class="dry-run-title">
+                <span>⚡</span> Step-by-Step Code Dry Run & Memory Trace
+              </div>
+            </div>
+            <div id="dryRunStepsList" class="dry-run-steps-list">
+              <!-- Steps rendered dynamically -->
+            </div>
+          </div>
+
+          <!-- Key Concept Takeaway -->
+          <div class="concept-box">
+            <div class="concept-icon">📌</div>
+            <div class="concept-text">
+              <strong>Core Java Rule: </strong>
+              <span id="conceptText"></span>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Personal Scratchpad / Custom Notes Section -->
+        <div class="scratchpad-card">
+          <div class="scratchpad-header">
+            <div class="scratchpad-title">
+              <span>📝</span> My Personal Notes & Scratchpad
+              <span id="scratchpadSaveStatus" class="scratchpad-status">Auto-saved locally</span>
+            </div>
+            <div class="scratchpad-tools">
+              <button id="addNoteTagBtn" class="note-tag-btn" title="Add reminder tag">📌 Note</button>
+              <button id="addTrapTagBtn" class="note-tag-btn" title="Add exam trap warning">⚠️ Trap</button>
+              <button id="clearNoteBtn" class="note-tag-btn" style="color: #f87171;" title="Clear note for this question">✕ Clear</button>
+            </div>
+          </div>
+          <textarea id="questionNoteInput" class="scratchpad-textarea" placeholder="Write your personal notes, dry-run reminders, tricky JVM behavior, or formulas here... (Auto-saved automatically)"></textarea>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Sidebar: 1-100 Question Grid & Filters -->
+    <aside class="sidebar-palette">
+      <div class="palette-header">
+        <span class="palette-title">Question Navigator</span>
+        <span id="paletteCountBadge" class="palette-count-badge">100 Qs</span>
+      </div>
+
+      <!-- Quick Search Box -->
+      <div class="palette-search-box">
+        <span class="search-icon-inline">🔍</span>
+        <input type="text" id="paletteSearchInput" class="palette-search-input" placeholder="Search keywords (e.g. string, try, ArrayList)...">
+      </div>
+
+      <!-- Section Filter Tabs in Sidebar -->
+      <div class="sidebar-section-tabs">
+        <button class="sidebar-sec-btn active" data-section="all">All</button>
+        <button class="sidebar-sec-btn" data-section="1mark">1-Mark (1-50)</button>
+        <button class="sidebar-sec-btn" data-section="2mark">2-Mark (51-100)</button>
+      </div>
+
+      <!-- Topic Filter -->
+      <div>
+        <select id="filterSelect" class="filter-select">
+          <option value="all">All Topics (100 Questions)</option>
+        </select>
+      </div>
+
+      <!-- Status Filter Tabs -->
+      <div class="palette-filter-tabs" style="grid-template-columns: repeat(3, 1fr);">
+        <button class="filter-tab active" data-filter="all">All</button>
+        <button class="filter-tab" data-filter="wrong">Wrong</button>
+        <button class="filter-tab" data-filter="correct">Correct</button>
+        <button class="filter-tab" data-filter="unanswered">Pending</button>
+        <button class="filter-tab" data-filter="bookmarked">★ Saved</button>
+        <button class="filter-tab" data-filter="notes">📝 Notes</button>
+      </div>
+
+      <!-- 100 Grid -->
+      <div id="questionGrid" class="question-grid">
+        <!-- 1 to 100 buttons rendered by JS -->
+      </div>
+
+      <!-- Palette Legend -->
+      <div class="palette-legend">
+        <div class="legend-item"><span class="legend-dot c-correct"></span> Correct</div>
+        <div class="legend-item"><span class="legend-dot c-wrong"></span> Incorrect</div>
+        <div class="legend-item"><span class="legend-dot c-current"></span> Current</div>
+        <div class="legend-item"><span class="legend-dot c-unattempted"></span> Unattempted</div>
+      </div>
+
+      <!-- Reset / Actions -->
+      <div class="sidebar-actions">
+        <button id="clearAllBtn" class="btn btn-outline btn-sidebar" style="color: #f87171; border-color: rgba(239, 68, 68, 0.4);">
+          🗑️ Clear All Questions
+        </button>
+        <button id="resetProgressBtn" class="btn btn-outline btn-sidebar" style="color: var(--text-secondary); border-color: var(--border-light);">
+          🔄 Reset All (Answers + Bookmarks)
+        </button>
+      </div>
+    </aside>
+
+  </main>
+
+  <!-- Cheat Sheet / Flashcards Quick Revision Modal -->
+  <div id="cheatSheetModal" class="modal-backdrop">
+    <div class="scorecard-modal" style="max-width: 850px;">
+      <div class="scorecard-header">
+        <h2 class="scorecard-title">📄 Java 100 MCQs - Complete Quick Revision Cheat Sheet</h2>
+        <p style="color: var(--text-secondary); font-size: 0.9rem;">Browse through all questions, answers, and core rules in one place.</p>
+      </div>
+      <div id="cheatSheetList" style="display: flex; flex-direction: column; gap: 14px; margin-bottom: 20px; max-height: 55vh; overflow-y: auto; padding-right: 6px;">
+        <!-- Injected via JavaScript -->
+      </div>
+      <div class="modal-actions">
+        <button id="printCheatSheetBtn" class="btn btn-secondary">🖨️ Print / Save as PDF</button>
+        <button id="closeCheatSheetBtn" class="btn btn-primary">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Exam Finish / Scorecard Modal -->
+  <div id="scorecardModal" class="modal-backdrop">
+    <div class="scorecard-modal">
+      <div class="scorecard-header">
+        <h2 class="scorecard-title">🎉 Test Completed!</h2>
+        <p style="color: var(--text-secondary);">Here is your performance summary for Java 100 MCQs</p>
+        <div id="scorePercentage" class="scorecard-grade-badge">85%</div>
+      </div>
+
+      <div class="score-stats-grid">
+        <div class="score-card-stat-box">
+          <div id="scoreCorrectVal" class="score-card-stat-val" style="color: var(--success);">0</div>
+          <div class="score-card-stat-label">Correct Answers</div>
+        </div>
+        <div class="score-card-stat-box">
+          <div id="scoreWrongVal" class="score-card-stat-val" style="color: var(--danger);">0</div>
+          <div class="score-card-stat-label">Wrong Answers</div>
+        </div>
+        <div class="score-card-stat-box">
+          <div id="scoreAccuracyVal" class="score-card-stat-val" style="color: var(--accent-primary);">0%</div>
+          <div class="score-card-stat-label">Accuracy Rate</div>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button id="retryWrongBtn" class="btn btn-secondary">Review & Retry Mistakes 🔍</button>
+        <button id="closeScorecardBtn" class="btn btn-primary">Continue Exploring</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Confirmation Dialog Modal -->
+  <div id="confirmModal" class="modal-backdrop">
+    <div class="scorecard-modal" style="max-width: 460px; text-align: center;">
+      <div style="font-size: 2.5rem; margin-bottom: 8px;">🗑️</div>
+      <h3 id="confirmModalTitle" style="font-size: 1.3rem; margin-bottom: 10px; color: var(--text-primary);">Clear All Answers?</h3>
+      <p id="confirmModalDesc" style="color: var(--text-secondary); font-size: 0.92rem; margin-bottom: 24px; line-height: 1.5;">
+        This will reset all your selected answers across the test back to unattempted.
+      </p>
+      <div class="modal-actions" style="margin-top: 0;">
+        <button id="cancelConfirmBtn" class="btn btn-secondary">Cancel</button>
+        <button id="okConfirmBtn" class="btn btn-primary" style="background: var(--danger); color: white;">Yes, Clear All</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Toast Notification -->
+  <div id="toast" class="toast-msg"></div>
+
+  <!-- Canvas for Confetti animation -->
+  <canvas id="confettiCanvas"></canvas>
+
+  <!-- Scripts -->
+  <script src="questions.js?v=3.1"></script>
+  <script src="app.js?v=3.4"></script>
+</body>
+</html>
