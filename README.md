@@ -34,3 +34,8 @@ Or Directly run
 @echo off
 cd /d "C:\Users\Asus\Documents\CSE AI 4th Sem\Java Reappear\JavaMCQ"
 start index.html
+```
+
+Or 
+```cmd
+start "" "C:\Users\Asus\Documents\CSE AI 4th Sem\Java Reappear\JavaMCQ\index.html"
