@@ -31,5 +31,6 @@ start index.html
 
 Or Directly run 
 ```cmd
+@echo off
 cd /d "C:\Users\Asus\Documents\CSE AI 4th Sem\Java Reappear\JavaMCQ"
 start index.html
