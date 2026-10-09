@@ -2,6 +2,8 @@
 
 > **Live Demo:** To run this program directly in your browser, visit:  
 > 🔗 **https://java-programming-mcqs.onrender.com**
+>
+>🔗 **https://javamcq.vercel.app/**
 
 An interactive web application featuring **100 curated Java MCQs** with step-by-step code dry-runs, option-by-option failure explanations, custom scratchpad note-taking, eye-care warm reading theme, and live session tools.
 
